@@ -1,0 +1,14 @@
+let
+    Origen = Excel.Workbook(File.Contents("RUTA_LOCAL\data\Merx_Data_COMPLETO.xlsx"), null, true),
+    Transacciones_Sheet = Origen{[Item="Transacciones",Kind="Sheet"]}[Data],
+    #"Encabezados promovidos" = Table.PromoteHeaders(Transacciones_Sheet, [PromoteAllScalars=true]),
+    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Fecha", type date}, {"Factura", type text}, {"No. Parte", type text}, {"Producto", type text}, {"Producto Completo", type text}, {"Marca", type text}, {"Etiquetas", type text}, {"Subcategoría", type text}, {"Categoría", type text}, {"Cat", type text}, {"Unidad Negocio", type text}, {"Tipo de Compra", type text}, {"Cantidad", Int64.Type}, {"Precio Venta", Currency.Type}, {"Costo Venta", Currency.Type}}),
+    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Tipo cambiado",{{"Precio Venta", "Precio_Venta"}, {"Costo Venta", "Costo_Venta"}, {"Producto Completo", "Producto_Completo"}, {"No. Parte", "No_Parte"}, {"Unidad Negocio", "Unidad_Negocio"}, {"Tipo de Compra", "Tipo_Compra"}}),
+    #"Columnas quitadas" = Table.RemoveColumns(#"Columnas con nombre cambiado",{"Fecha", "No_Parte", "Producto_Completo", "Marca", "Etiquetas", "Subcategoría", "Categoría", "Cat", "Unidad_Negocio", "Tipo_Compra", "Cantidad", "Precio_Venta", "Costo_Venta"}),
+    #"Ejecutar script de R" = R.Execute("# 'dataset' contiene los datos de entrada para este script#(lf)library(arules)#(lf)#(lf)# Asegúrate de que 'dataset' es el nombre del input que Power BI pasa al script#(lf)# No lo cambies: viene del entorno de Power Query#(lf)trans <- as(split(dataset$Producto, dataset$Factura), ""transactions"")#(lf)#(lf)# Solo reglas simples {A} => B#(lf)reglas <- apriori(#(lf)  trans,#(lf)  parameter = list(supp = 0.001, conf = 0.6, minlen = 2, maxlen = 2, target = ""rules"")#(lf))#(lf)#(lf)reglas <- reglas[!is.redundant(reglas)]#(lf)#(lf)# Extraer en formato tabla#(lf)reglas_df <- as(reglas, ""data.frame"")#(lf)reglas_df$From <- gsub(""[\\{\\}]"", """", labels(lhs(reglas)))#(lf)reglas_df$To   <- gsub(""[\\{\\}]"", """", labels(rhs(reglas)))#(lf)reglas_df <- reglas_df[, c(""From"", ""To"", ""support"", ""confidence"", ""lift"")]#(lf)reglas_df",[dataset=#"Columnas quitadas"]),
+    #"Se expandió Value" = Table.ExpandTableColumn(#"Ejecutar script de R", "Value", {"From", "To", "support", "confidence", "lift"}, {"Value.From", "Value.To", "Value.support", "Value.confidence", "Value.lift"}),
+    #"Columnas quitadas1" = Table.RemoveColumns(#"Se expandió Value",{"Name"}),
+    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Columnas quitadas1",{{"Value.From", "From"}, {"Value.To", "To"}, {"Value.support", "support"}, {"Value.confidence", "confidence"}, {"Value.lift", "lift"}}),
+    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Columnas con nombre cambiado1",{{"support", type number}, {"confidence", type number}, {"lift", type number}})
+in
+    #"Tipo cambiado1"
