@@ -1,6 +1,6 @@
-# Análisis de ventas y canasta de mercado de un supermercado | Power BI + R
+# Merka Plus: análisis de ventas y canasta de mercado | Power BI + R
 
-Tablero en Power BI que analiza **103.498 líneas de venta** de un supermercado (34.728 facturas y 6.205 productos, 2010–2020). Muestra ventas, márgenes y comportamiento por día de la semana, e incluye un **análisis de canasta de mercado** con reglas de asociación (algoritmo Apriori en R) integrado directamente en Power Query.
+Tablero en Power BI que analiza **103.498 líneas de venta** de Merka Plus, un supermercado (34.728 facturas y 6.205 productos, 2010–2020). Muestra ventas, márgenes y comportamiento por día de la semana, e incluye un **análisis de canasta de mercado** con reglas de asociación (algoritmo Apriori en R) integrado directamente en Power Query.
 
 > *English summary: Power BI dashboard on 103K supermarket sales lines (2010–2020) covering revenue, gross margin and weekday patterns, plus a market basket analysis (Apriori association rules in R, run inside Power Query) shown as an interactive product network.*
 
@@ -16,8 +16,9 @@ Tablero en Power BI que analiza **103.498 líneas de venta** de un supermercado 
 
 | Indicador | Resultado |
 |---|---|
-| Ventas totales | 34,4 millones (unidades monetarias del dataset) |
-| Margen bruto | 7,6 millones, **22,2 %** sobre ventas |
+| Ingresos totales | $34,4 millones |
+| Utilidad bruta | $7,6 millones |
+| % de rentabilidad | **21,88 %** (promedio del margen por línea de venta) |
 | Mezcla de ventas | Alimentos y Bebidas 63 %, Salud y Belleza 22 %, Hogar 15 % |
 | Canal | 85 % de las líneas de venta en tienda física, 15 % en línea |
 | Tamaño de canasta | **80 %** de las facturas tienen de 1 a 3 productos distintos |
@@ -30,9 +31,9 @@ Tablero en Power BI que analiza **103.498 líneas de venta** de un supermercado 
 
 | Página | Qué muestra |
 |---|---|
-| **1. Resumen de ventas** | Tarjetas de ventas, margen bruto y margen %; ingresos por subcategoría y por fecha; margen por producto; matriz de cantidad, ingresos y costo; distribución de facturas por tamaño de canasta. Filtros por fecha, categoría y tipo de compra. |
-| **2. Canasta de mercado** | Grafo de red (*force graph*) de productos que se compran juntos, con el grosor del enlace según la confianza; tabla de reglas con soporte, confianza y *lift*; producto que más reglas origina y producto con mayor *lift* promedio. |
-| **3. Ventas por día** | Ingresos por día de la semana y categoría, con matriz por subcategoría. |
+| **1. Resumen de ventas** | Tarjetas de ingresos, utilidad bruta, % de rentabilidad y producto más vendido; ingresos por subcategoría y por fecha; utilidad por producto; matriz de cantidad, ingresos, costo y rentabilidad; distribución de facturas por tamaño de canasta. Filtros por fecha, categoría y tipo de compra. |
+| **2. Canasta de mercado** | Grafo de red (*force graph*) de productos que se compran juntos; tabla de reglas con confianza, afinidad (*lift*) y frecuencia (soporte); producto más recurrente como antecedente y producto con mayor afinidad promedio; resumen ejecutivo. |
+| **3. Ventas por día** | Ingresos por día de la semana y categoría, matriz por subcategoría y resumen ejecutivo. |
 
 ![Canasta de mercado](img/02_canasta_mercado.png)
 
